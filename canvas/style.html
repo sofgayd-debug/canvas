@@ -1,0 +1,343 @@
+
+
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<canvas id="qq" width="800" height="600"></canvas>
+<script>
+const canvas = document.getElementById("qq")
+const ctx = canvas.getContext("2d")
+function circle(x, y, r, color) 
+{ctx.beginPath()
+ ctx.arc(x, y, r, 0, Math.PI * 2)
+ ctx.fillStyle = color
+ctx.fill()}
+function drawSky() 
+{let sky = ctx.createLinearGradient(0, 0, 0, 400)
+sky.addColorStop(0, "#009fc5")
+sky.addColorStop(1, "#b5e9ef")
+ ctx.fillStyle = sky
+ ctx.fillRect(0, 0, 800, 600)}
+function drawSun() 
+{let sun = ctx.createRadialGradient(125, 85, 5, 125, 85, 75)
+sun.addColorStop(0, "#fffbd0")
+sun.addColorStop(0.5, "#fff2a0")
+sun.addColorStop(1, "rgba(255,240,150,0)")
+ctx.fillStyle = sun
+ctx.beginPath()
+ctx.arc(125, 85, 75, 0, Math.PI * 2)
+ctx.fill()
+circle(125, 85, 25, "#fff5bd")}
+function drawCloud(x, y, s) 
+{ctx.save()
+ctx.translate(x, y)
+ctx.scale(s, s)
+ctx.fillStyle = "#effcff"
+ctx.beginPath()
+ctx.arc(0, 15, 20, Math.PI, 0)
+ctx.arc(25, 5, 25, Math.PI, 0)
+ctx.arc(50, 12, 22, Math.PI, 0)
+ctx.arc(72, 18, 16, Math.PI, 0)
+ctx.lineTo(90, 30)
+ctx.lineTo(-20, 30)
+ctx.closePath()
+ctx.fill()
+ctx.restore()}
+function drawMountains() 
+{ctx.fillStyle = "#b4ded5"
+ctx.beginPath()
+ctx.moveTo(0, 390)
+ctx.bezierCurveTo(100, 330, 145, 355, 230, 365)
+ctx.bezierCurveTo(90, 350, 155, 385, 235, 395)
+ctx.bezierCurveTo(590, 345, 690, 375, 800, 390)
+ctx.lineTo(800, 490)
+ctx.lineTo(0, 490)
+ctx.closePath()
+ctx.fill()
+ctx.fillStyle = "#79bdb5"
+ctx.beginPath()
+ctx.moveTo(0, 410)
+ctx.lineTo(100, 315)
+ctx.lineTo(190, 395)
+ctx.lineTo(300, 300)
+ctx.lineTo(420, 395)
+ctx.lineTo(550, 315)
+ctx.lineTo(680, 395)
+ctx.lineTo(770, 325)
+ctx.lineTo(800, 355)
+ctx.lineTo(800, 480)
+ctx.lineTo(0, 480)
+ctx.closePath()
+ctx.fill()}
+function drawGround() 
+{ctx.fillStyle = "#a5d68c"
+ctx.beginPath()
+ctx.moveTo(0, 455)
+ctx.bezierCurveTo(95, 395, 175, 415, 255, 440)
+ctx.bezierCurveTo(350, 390, 435, 400, 510, 435)
+ctx.bezierCurveTo(625, 390, 710, 410, 800, 445)
+ctx.lineTo(800, 600)
+ctx.lineTo(0, 600)
+ctx.closePath()
+ctx.fill()
+let hill = ctx.createLinearGradient(0, 350, 0, 600)
+hill.addColorStop(0, "#a8e27e")
+hill.addColorStop(1, "#65bd59")
+ctx.fillStyle = hill
+ctx.beginPath()
+ctx.moveTo(0, 440)
+ctx.bezierCurveTo(120, 360, 200, 390, 290, 355)
+ctx.bezierCurveTo(390, 315, 470, 330, 550, 370)
+ctx.bezierCurveTo(650, 410, 720, 350, 800, 420)
+ctx.lineTo(800, 600)
+ctx.lineTo(0, 600)
+ctx.closePath()
+ctx.fill()
+let frontGrass = ctx.createLinearGradient(0, 430, 0, 600)
+frontGrass.addColorStop(0, "#83d45f")
+frontGrass.addColorStop(0.48, "#a8d96f")
+frontGrass.addColorStop(0.78, "#e9a2bd")
+frontGrass.addColorStop(1, "#f5b8d0")
+ctx.fillStyle = frontGrass
+ctx.beginPath()
+ctx.moveTo(0, 485)
+ctx.bezierCurveTo(130, 425, 220, 465, 300, 440)
+ctx.bezierCurveTo(390, 410, 470, 415, 540, 450)
+ctx.bezierCurveTo(650, 485, 730, 430, 800, 470)
+ctx.lineTo(800, 600)
+ctx.lineTo(0, 600)
+ctx.closePath()
+ctx.fill()}
+function drawPath() 
+{let path = ctx.createLinearGradient(0, 420, 0, 600)
+path.addColorStop(0, "#d6b28b")
+path.addColorStop(1, "#f0d0a8")
+ctx.fillStyle = path
+ctx.beginPath()
+ctx.moveTo(370, 420)
+ctx.bezierCurveTo(380, 460, 330, 475, 350, 510)
+ctx.bezierCurveTo(370, 545, 390, 560, 385, 600)
+ctx.lineTo(580, 600)
+ctx.bezierCurveTo(535, 555, 505, 530, 480, 500)
+ctx.bezierCurveTo(450, 460, 430, 440, 430, 420)
+ctx.closePath()
+ctx.fill()}
+function drawRoof(x, y, w, h, color) 
+{ctx.beginPath()
+ctx.moveTo(x - w / 2, y)
+ctx.lineTo(x, y - h)
+ctx.lineTo(x + w / 2, y)
+ctx.closePath()
+ctx.fillStyle = color
+ctx.fill()
+ctx.strokeStyle = "#a85d86"
+ctx.lineWidth = 2
+ctx.stroke()}
+function drawFlag(x, y) 
+{ctx.strokeStyle = "#6a777b"
+ctx.lineWidth = 3
+ctx.beginPath()
+ctx.moveTo(x, y)
+ctx.lineTo(x, y - 40)
+ctx.stroke()
+ctx.fillStyle = "#a6e3ec"
+ctx.beginPath()
+ctx.moveTo(x, y - 40)
+ctx.lineTo(x + 35, y - 34)
+ctx.lineTo(x + 20, y - 23)
+ctx.lineTo(x, y - 27)
+ctx.closePath()
+ctx.fill()}
+function drawWindow(x, y, w, h) {
+ctx.fillStyle = "#fff1ce"
+ctx.fillRect(x - 3, y - 3, w + 6, h + 6)
+ctx.fillStyle = "#5baacb"
+ctx.beginPath()
+ctx.moveTo(x, y + h)
+ctx.lineTo(x, y + 12)
+ctx.quadraticCurveTo(x + w / 2, y - 8, x + w, y + 12)
+ctx.lineTo(x + w, y + h)
+ctx.closePath()
+ctx.fill()
+ctx.strokeStyle = "#fff0c5"
+ctx.lineWidth = 4
+ctx.stroke()
+ctx.beginPath()
+ctx.moveTo(x + w / 2, y + 5)
+ctx.lineTo(x + w / 2, y + h)
+ctx.stroke()}
+function drawTower(x, y, w, h) 
+{ctx.fillStyle = "#ffe6b0"
+ctx.strokeStyle = "#d69a78"
+ctx.lineWidth = 3
+ctx.fillRect(x - w / 2, y, w, h)
+ctx.strokeRect(x - w / 2, y, w, h)
+ctx.fillStyle = "#fff0c8"
+ctx.fillRect(x - w / 2 - 5, y - 12, w + 10, 15)
+for (let i = 0; i < 4; i++) {
+ctx.fillRect(x - w / 2 + i * w / 4, y - 23, 12, 15)}
+drawRoof(x, y - 10, w + 15, h * 0.45, "#249fbd")
+ctx.fillStyle = "#80504a"
+ctx.beginPath()
+ctx.arc(x, y + 35, 7, Math.PI, 0)
+ctx.lineTo(x + 7, y + 58)
+ctx.lineTo(x - 7, y + 58)
+ctx.closePath()
+ctx.fill()}
+function drawCastle() 
+{ctx.shadowColor = "#476c4770"
+ctx.shadowBlur = 15
+ctx.shadowOffsetY = 8
+ctx.fillStyle = "#ffe8b8"
+ctx.fillRect(250, 300, 300, 165)
+ctx.strokeStyle = "#d69b78"
+ctx.lineWidth = 4
+ctx.strokeRect(250, 300, 300, 165)
+ctx.shadowBlur = 0
+ctx.shadowOffsetY = 0
+ctx.fillStyle = "#ed8fac"
+ctx.beginPath()
+ctx.moveTo(245, 310)
+ctx.lineTo(290, 225)
+ctx.lineTo(330, 280)
+ctx.lineTo(400, 235)
+ctx.lineTo(470, 280)
+ctx.lineTo(510, 225)
+ctx.lineTo(555, 310)
+ctx.closePath()
+ctx.fill()
+ctx.strokeStyle = "#c96d94"
+ctx.lineWidth = 4
+ctx.stroke()
+drawTower(400, 115, 85, 190)
+drawFlag(400, 100)
+drawTower(205, 300, 55, 165)
+drawTower(595, 300, 55, 165)
+drawWindow(340, 370, 20, 35)
+drawWindow(440, 370, 20, 35)
+ctx.fillStyle = "#895448"
+ctx.beginPath()
+ctx.moveTo(365, 465)
+ctx.lineTo(365, 405)
+ctx.quadraticCurveTo(400, 350, 435, 405)
+ctx.lineTo(435, 465)
+ctx.closePath()
+ctx.fill()
+ctx.strokeStyle = "#d5a078"
+ctx.lineWidth = 5
+ctx.stroke()
+ctx.beginPath()
+ctx.moveTo(400, 390)
+ctx.lineTo(400, 465)
+ctx.strokeStyle = "#d5a078"
+ctx.lineWidth = 3
+ctx.stroke()
+for (let i = 0; i < 4; i++) 
+{ctx.fillStyle = "#d9b58e"
+ctx.fillRect(365 - i * 7, 465 + i * 7, 70 + i * 14, 7)}
+ctx.fillStyle = "#ffd94f"
+ctx.beginPath()
+ctx.moveTo(380, 345)
+ctx.lineTo(390, 354)
+ctx.lineTo(400, 340)
+ctx.lineTo(410, 354)
+ctx.lineTo(420, 345)
+ctx.lineTo(414, 365)
+ctx.lineTo(386, 365)
+ctx.closePath()
+ctx.fill()}
+function drawTree(x, y, s, pine = false) 
+{ctx.save()
+ctx.translate(x, y)
+ctx.scale(s, s)
+ctx.fillStyle = "#966044"
+ctx.fillRect(-7, -35, 14, 55)
+if (pine) 
+{ctx.fillStyle = "#277d4d"
+for (let i = 0; i < 3; i++) 
+{ctx.beginPath()
+ctx.moveTo(-38 + i * 5, -35 - i * 22)
+ctx.lineTo(0, -100 - i * 15)
+ctx.lineTo(38 - i * 5, -35 - i * 22)
+ ctx.closePath()
+ctx.fill()}} else 
+{circle(-18, -65, 25, "#55a84e")
+circle(18, -65, 27, "#4b9d4a")
+circle(0, -92, 30, "#68b85b")
+circle(0, -60, 25, "#75c45e")}
+ctx.restore()}
+function drawBush(x, y, s) 
+{ctx.save()
+ctx.translate(x, y)
+ctx.scale(s, s)
+circle(-15, 0, 18, "#39984c")
+circle(5, -10, 22, "#4eaa50")
+circle(25, 0, 18, "#55b45a")
+ctx.restore()}
+function drawFlower(x, y, s, color) 
+{ctx.save()
+ctx.translate(x, y)
+ctx.scale(s, s)
+ctx.strokeStyle = "#318b45"
+ctx.lineWidth = 2
+ctx.beginPath()
+ctx.moveTo(0, 0)
+ctx.lineTo(0, 20)
+ctx.stroke()
+for (let i = 0; i < 5; i++) 
+    {let a = i * Math.PI * 2 / 5
+    circle(Math.cos(a) * 7, Math.sin(a) * 7, 6, color)}
+circle(0, 0, 4, "#ffda5a")
+    ctx.restore()}
+function drawDetails() 
+{drawTree(75, 460, 0.85, false)
+drawTree(725, 460, 0.85, true)
+const colors = ["#ed6b9d", "#f7a5c1", "#ffffff", "#d95c91"]
+drawFlower(72, 535, 0.72, colors[0])
+drawFlower(205, 570, 0.62, colors[2])
+drawFlower(315, 510, 0.78, colors[1])
+drawFlower(455, 575, 0.68, colors[3])}
+function drawBirds() 
+    {const birds = [[150, 160], [190, 135], [610, 190], [640, 170]]
+    birds.forEach(([x, y]) => 
+    {ctx.beginPath()
+    ctx.moveTo(x - 10, y)
+    ctx.quadraticCurveTo(x - 3, y - 10, x, y)
+    ctx.quadraticCurveTo(x + 7, y - 10, x + 12, y)
+    ctx.strokeStyle = "#267e9b"
+    ctx.lineWidth = 2
+    ctx.stroke()})}
+function drawSparkles() {for (let i = 0; i < 36; i++) 
+    {let x = (i * 137 + 31) % 790
+        let y = (i * 83 + 19) % 300
+        circle(x, y, 2, "#ffffff")
+        if (i % 4 === 0) {ctx.strokeStyle = "#ffffff"
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.moveTo(x - 6, y)
+        ctx.lineTo(x + 6, y)
+        ctx.moveTo(x, y - 6)
+        ctx.lineTo(x, y + 6)
+        ctx.stroke()}}}
+function drawScene()
+ {drawSky()
+drawSun()
+drawCloud(300, 60, 1)
+drawCloud(690, 280, 0.9)
+drawCloud(120, 290, 0.7)
+drawSparkles()
+drawMountains()
+drawGround()
+drawPath()
+drawBirds()
+drawCastle()
+drawDetails()}
+drawScene()
+</script>
+</body>
+</html>
